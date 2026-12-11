@@ -3,8 +3,8 @@
 """marrow.mailer mail delivery framework and MIME message abstraction."""
 
 
+import importlib.metadata
 import warnings
-import pkg_resources
 
 from email import charset
 from functools import partial
@@ -108,7 +108,7 @@ class Mailer(object):
 			return load_object(spec)
 		
 		# Load the entry point.
-		for entrypoint in pkg_resources.iter_entry_points(group, spec):
+		for entrypoint in importlib.metadata.entry_points(group=group, name=spec):
 			return entrypoint.load()
 	
 	def start(self):
